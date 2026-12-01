@@ -1,6 +1,9 @@
 'use client';
+import { useState } from "react";
 
-export default function HomePage() {
+export default function HomePage() { 
+const [currentStep, setCurrentStep] = useState(1);
+
   const steps = [
     'About the business',
     'What the site must do',
@@ -28,7 +31,7 @@ export default function HomePage() {
             <ol className="flex flex-row justify-center md:justify-start md:flex-col gap-6 md:gap-7">
               {steps.map((title, index) => {
                 const stepNumber = index + 1;
-                const isActive = stepNumber === 1; 
+                const isActive = stepNumber === currentStep; 
 
                 return (
                   <li key={title} className="flex items-center gap-3">
@@ -55,7 +58,7 @@ export default function HomePage() {
           </div>
 
           <p className="text-xs text-[#C8A96E] mt-8 pt-4 border-t border-neutral-800">
-            STEP 01 OF 06
+            STEP {String(currentStep).padStart(2, "0")} OF 06
           </p>
         </aside>
 
@@ -63,7 +66,7 @@ export default function HomePage() {
         <section className="rounded-2xl md:col-span-8 apex-glow p-6 md:p-10 flex flex-col justify-between min-h-[480px]">
           <div>
             <p className="font-mono text-xs uppercase tracking-widest text-[#C8A96E] mb-2">
-              Step 01
+              Step {String(currentStep).padStart(2, "0")}
             </p>
 
             <h2 className="text-2xl font-semibold text-white mb-2">
@@ -100,11 +103,19 @@ export default function HomePage() {
           </div>
 
           <div className="flex items-center justify-between pt-6 mt-8 border-t border-neutral-800">
-            <button type="button" disabled className="apex-btn-secondary uppercase">
+            <button 
+              type="button"  
+              disabled={currentStep === 1}
+              onClick={() => setCurrentStep(currentStep - 1)}
+              className="apex-btn-secondary uppercase">
               Previous
             </button>
 
-            <button type="button" className="apex-btn-primary uppercase">
+            <button 
+              type="button" 
+              onClick={() => setCurrentStep(Math.min(currentStep + 1, steps.length))}
+              className="apex-btn-primary uppercase"
+             >
               Next
             </button>
           </div>
