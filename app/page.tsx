@@ -8,6 +8,7 @@ import StepFour from './components/steps/StepFour';
 import StepFive from './components/steps/StepFive';
 import StepSix from './components/steps/StepSix';
 
+
 export interface BriefAnswers {
   businessName: string;
   businessDescription: string;
