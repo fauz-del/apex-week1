@@ -4,6 +4,7 @@
   --color-surface: #0d0d10;
   --color-panel: #111115;
   --color-gold: #C8A96E;
+  --color-white: #ffffff;
   --font-sans: var(--font-inter), sans-serif;
   --font-mono: var(--font-mono), monospace;
 }

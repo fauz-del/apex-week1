@@ -1,125 +1,422 @@
 'use client';
-import { useState } from "react";
 
-export default function HomePage() { 
-const [currentStep, setCurrentStep] = useState(1);
+import { useState, useEffect } from 'react';
+import StepOne from './components/steps/StepOne';
+import StepTwo from './components/steps/StepTwo';
+import StepThree from './components/steps/StepThree';
+import StepFour from './components/steps/StepFour';
+import StepFive from './components/steps/StepFive';
+import StepSix from './components/steps/StepSix';
 
-  const steps = [
-    'About the business',
-    'What the site must do',
-    'Who it is for',
-    'Content readiness',
-    'Timeline and budget',
-    'Final summary',
-  ];
+export interface BriefAnswers {
+  businessName: string;
+  businessDescription: string;
+  businessOfferings: string;
+  websiteStatus: string;
+  websiteUrl: string;
+  websiteFeatures: string[];
+  additionalFeatures: string;
+  referenceWebsite: string;
+  targetAudience: string;
+  audienceLocation: string;
+  visitorOutcome: string;
+  availableMaterials: string[];
+  contentAssistance: string;
+  contentNotes: string;
+  timeline: string;
+  deadline: string;
+  budget: string;
+  planningNotes: string;
+}
+
+export type StepProps = {
+  answers: BriefAnswers;
+  updateAnswers: <K extends keyof BriefAnswers>(
+    field: K,
+    value: BriefAnswers[K]
+  ) => void;
+  errors: Record<string, string>;
+};
+
+const initialAnswers: BriefAnswers = {
+  businessName: '',
+  businessDescription: '',
+  businessOfferings: '',
+  websiteStatus: '',
+  websiteUrl: '',
+  websiteFeatures: [],
+  additionalFeatures: '',
+  referenceWebsite: '',
+  targetAudience: '',
+  audienceLocation: '',
+  visitorOutcome: '',
+  availableMaterials: [],
+  contentAssistance: '',
+  contentNotes: '',
+  timeline: '',
+  deadline: '',
+  budget: '',
+  planningNotes: '',
+};
+
+const steps = [
+  'Business Details',
+  'Website Requirements',
+  'Target Audience',
+  'Content & Materials',
+  'Timeline & Budget',
+  'Review Your Brief',
+];
+
+export default function HomePage() {
+  const [currentStep, setCurrentStep] = useState(1);
+  const [answers, setAnswers] =
+    useState<BriefAnswers>(initialAnswers);
+  const [errors, setErrors] =
+    useState<Record<string, string>>({});
+    const [isSubmitted, setIsSubmitted] = useState(false);
+  const [hasLoaded, setHasLoaded] = useState(false); // 1. Add this
+
+  useEffect(() => {
+    const saved = localStorage.getItem('apex_brief_draft');
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      setAnswers(parsed.answers || initialAnswers);
+      setCurrentStep(parsed.currentStep || 1);
+    }
+    setHasLoaded(true); 
+  }, []);
+
+  useEffect(() => {
+    if (!hasLoaded) return; 
+    localStorage.setItem(
+      'apex_brief_draft',
+      JSON.stringify({ answers, currentStep })
+    );
+  }, [answers, currentStep, hasLoaded]);
+
+
+  
+  const updateAnswers = <K extends keyof BriefAnswers,>(
+    field: K,
+    value: BriefAnswers[K]
+  ) => {
+    setAnswers((previousAnswers) => ({
+      ...previousAnswers,
+      [field]: value,
+    }));
+
+    setErrors((previousErrors) => ({
+      ...previousErrors,
+      [field]: '',
+    }));
+  };
+
+  const validateStep = (step: number) => {
+    const newErrors: Record<string, string> = {};
+
+    if (step === 1) {
+      if (!answers.businessName.trim()) {
+        newErrors.businessName = 'Please enter your business name.';
+      }
+
+      if (!answers.businessDescription.trim()) {
+        newErrors.businessDescription =
+          'Please describe your business.';
+      }
+
+      if (!answers.websiteStatus.trim()) {
+        newErrors.websiteStatus =
+          'Please select your current website status.';
+      }
+    }
+
+    if (step === 2) {
+      if (answers.websiteFeatures.length === 0) {
+        newErrors.websiteFeatures =
+          'Please select at least one website feature.';
+      }
+    }
+
+    if (step === 3) {
+      if (!answers.targetAudience.trim()) {
+        newErrors.targetAudience =
+          'Please describe your target audience.';
+      }
+
+      if (!answers.audienceLocation.trim()) {
+        newErrors.audienceLocation =
+          'Please enter your audience location.';
+      }
+    }
+
+    if (step === 4) {
+      if (!answers.contentAssistance.trim()) {
+        newErrors.contentAssistance =
+          'Please select the type of content assistance you need.';
+      }
+    }
+
+    if (step === 5) {
+      if (!answers.timeline.trim()) {
+        newErrors.timeline =
+          'Please select your preferred timeline.';
+      }
+
+      if (!answers.budget.trim()) {
+        newErrors.budget =
+          'Please select your estimated budget.';
+      }
+    }
+
+    setErrors(newErrors);
+
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleNext = () => {
+    if (!validateStep(currentStep)) {
+      return;
+    }
+
+    if (currentStep < 6) {
+      setCurrentStep((previousStep) => previousStep + 1);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const handlePrevious = () => {
+    if (currentStep > 1) {
+      setCurrentStep((previousStep) => previousStep - 1);
+      setErrors({});
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const goToStep = (step: number) => {
+    if (step >= 1 && step <= 5) {
+      setCurrentStep(step);
+      setErrors({});
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const handleSubmit = () => {
+    console.log('Completed project brief:', answers);
+    setIsSubmitted(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const progress = (currentStep / 6) * 100;
 
   return (
-    <main className="min-h-screen flex">
-      <div className="w-full grid grid-cols-1 grid-rows-[auto_1fr] md:grid-rows-1 md:grid-cols-12 gap-4 md:gap-6 bg-[#0a0a0d] p-4 md:p-6">
-        <aside className="apex-glow text-center md:text-left md:col-span-4 rounded-2xl bg-[#111115] border border-neutral-800 p-5 md:p-8 flex flex-col justify-between">
-          <div>
-            <p className="text-1xs uppercase font-bold tracking-widest text-[#C8A96E] mb-2">
-              Apex Code Studio
-            </p>
-            <h1 className="text-2xl font-bold tracking-tight text-white mb-2">
-              Website Brief
+    <main className="min-h-screen bg-background text-white">
+      <div className="mx-auto flex min-h-screen max-w-7xl flex-col lg:flex-row">
+
+        <aside className="apex-glow w-full border-b border-white/10 p-6 lg:sticky lg:top-0 lg:h-screen lg:w-[300px] lg:border-b-0 lg:border-r lg:p-8">
+
+          <div className="mb-10">
+            <h1 className="text-xl font-semibold tracking-wide">
+              APEX <span className="text-gold">CODE STUDIO</span>
             </h1>
-            <p className="text-sm text-neutral-400 leading-relaxed mb-8">
-              Six quick steps to tell us what your website needs.
+
+            <p className="mt-2 text-xs uppercase tracking-[0.2em] text-white/40">
+              Project enquiry
+            </p>
+          </div>
+
+          <div className="mb-8">
+            <p className="mb-2 text-xs uppercase tracking-widest text-white/40">
+              Your progress
             </p>
 
-            <ol className="flex flex-row justify-center md:justify-start md:flex-col gap-6 md:gap-7">
-              {steps.map((title, index) => {
+            <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
+              <div
+                className="h-full rounded-full bg-gold transition-all duration-300"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+
+            <p className="mt-2 text-sm text-white/50">
+              Step {currentStep} of 6
+            </p>
+          </div>
+
+          <nav aria-label="Project brief steps">
+            <ol className="flex flex-row justify-between gap-2 lg:flex-col lg:justify-start lg:gap-5">
+              {steps.map((step, index) => {
                 const stepNumber = index + 1;
-                const isActive = stepNumber === currentStep; 
+                const isActive = currentStep === stepNumber;
+                const isCompleted = currentStep > stepNumber;
 
                 return (
-                  <li key={title} className="flex items-center gap-3">
-                    <span
-                      className={`w-10 h-10 md:w-8 md:h-8 rounded-full font-mono text-xs flex items-center justify-center border ${
+                  <li key={step}>
+                    <div
+                      className={`flex items-center gap-3 ${
                         isActive
-                          ? 'bg-[#C8A96E] text-[#08080a] border-[#C8A96E] font-bold'
-                          : 'border-neutral-700 text-neutral-500'
+                          ? 'text-gold'
+                          : isCompleted
+                            ? 'text-white/70'
+                            : 'text-white/30'
                       }`}
                     >
-                      {stepNumber}
-                    </span>
-                    <span
-                      className={`hidden md:inline text-sm ${
-                        isActive ? 'text-white font-medium' : 'text-neutral-500'
-                      }`}
-                    >
-                      {title}
-                    </span>
+                      <span
+                        className={`flex h-10 w-10 text-sm lg:h-8 lg:w-8 lg:text-xs shrink-0 items-center justify-center rounded-full border ${
+                          isActive
+                            ? 'border-gold bg-gold/10'
+                            : isCompleted
+                              ? 'border-gold bg-gold text-background'
+                              : 'border-white/20'
+                        }`}
+                      >
+                        {isCompleted ? '✓' : stepNumber}
+                      </span>
+
+                      <span className="text-sm hidden lg:inline">{step}</span>
+                    </div>
                   </li>
                 );
               })}
             </ol>
-          </div>
+          </nav>
 
-          <p className="text-xs text-[#C8A96E] mt-8 pt-4 border-t border-neutral-800">
-            STEP {String(currentStep).padStart(2, "0")} OF 06
-          </p>
+          <div className="mt-10 hidden border-t border-white/10 pt-6 lg:block">
+            <p className="text-xs leading-6 text-white/40">
+              Tell us about your project. The more we understand your
+              ideas, the better we can help bring them to life.
+            </p>
+          </div>
         </aside>
 
-
-        <section className="rounded-2xl md:col-span-8 apex-glow p-6 md:p-10 flex flex-col justify-between min-h-[480px]">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-[#C8A96E] mb-2">
-              Step {String(currentStep).padStart(2, "0")}
-            </p>
-
-            <h2 className="text-2xl font-semibold text-white mb-2">
-              About your business
-            </h2>
-            <p className="text-sm text-neutral-400 mb-8">
-              Tell us what your business does and who you serve.
-            </p>
-            <div className="flex flex-col gap-5">
-              <div>
-                <label htmlFor="businessName" className="block font-sans text-sm font-medium text-neutral-300 mb-2">
-                  Business Name
-                </label>
-                <input
-                  id="businessName"
-                  type="text"
-                  placeholder="e.g. Eko Roast Coffee"
-                  className="apex-input"
-                />
+        <section className="flex-1 px-5 py-10 sm:px-10 lg:px-16 lg:py-16">
+          {isSubmitted ? (
+            <div className=" mx-auto flex min-h-[60vh] max-w-xl flex-col justify-center">
+              <div className="apex-glow mb-6 flex h-14 w-14 items-center justify-center rounded-full border border-gold text-2xl text-gold">
+                ✓
               </div>
-
-              <div>
-                <label htmlFor="about" className="block font-sans text-sm font-medium text-neutral-300 mb-2">
-                  What does your business do?
-                </label>
-                <textarea
-                  id="about"
-                  rows={7}
-                  placeholder="Describe your products or services in plain English."
-                  className="apex-input resize-none"
-                />
-              </div>
+              <p className="mb-3 text-xs uppercase tracking-[0.25em] text-gold">
+                Brief completed
+              </p>
+              <h2 className="mb-4 text-3xl font-semibold sm:text-4xl">
+                You're all set.
+              </h2>
+              <p className="mb-8 leading-7 text-white/50">
+                Your project brief is ready. You can copy it or share
+                it with Apex Code Studio using the options on the
+                previous screen.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsSubmitted(false);
+                  setCurrentStep(6);
+                }}
+                className="w-fit rounded-md bg-gold px-6 py-3 text-sm font-medium text-background transition hover:bg-gold/80"
+              >
+                Back to your brief
+              </button>
             </div>
-          </div>
+          ) : (
+            <>
+              <div className="mb-10">
+                <p className="mb-3 text-xs uppercase tracking-[0.25em] text-gold">
+                  Project enquiry / 0{currentStep}
+                </p>
+                <h2 className="mb-3 text-3xl font-semibold sm:text-4xl">
+                  {currentStep === 6
+                    ? 'Review your project brief.'
+                    : 'Let’s talk about your project.'}
+                </h2>
+                <p className="max-w-xl text-sm leading-7 text-white/50">
+                  {currentStep === 6
+                    ? 'Take a moment to review your answers before sharing your project brief.'
+                    : 'A few details will help us understand your goals and what you have in mind.'}
+                </p>
+              </div>
 
-          <div className="flex items-center justify-between pt-6 mt-8 border-t border-neutral-800">
-            <button 
-              type="button"  
-              disabled={currentStep === 1}
-              onClick={() => setCurrentStep(currentStep - 1)}
-              className="apex-btn-secondary uppercase">
-              Previous
-            </button>
+              <div
+                key={currentStep}
+                className="min-h-[350px]"
+                aria-live="polite"
+              >
+                {currentStep === 1 && (
+                  <StepOne
+                    answers={answers}
+                    updateAnswers={updateAnswers}
+                    errors={errors}
+                  />
+                )}
 
-            <button 
-              type="button" 
-              onClick={() => setCurrentStep(Math.min(currentStep + 1, steps.length))}
-              className="apex-btn-primary uppercase"
-             >
-              Next
-            </button>
-          </div>
+                {currentStep === 2 && (
+                  <StepTwo
+                    answers={answers}
+                    updateAnswers={updateAnswers}
+                    errors={errors}
+                  />
+                )}
 
+                {currentStep === 3 && (
+                  <StepThree
+                    answers={answers}
+                    updateAnswers={updateAnswers}
+                    errors={errors}
+                  />
+                )}
+
+                {currentStep === 4 && (
+                  <StepFour
+                    answers={answers}
+                    updateAnswers={updateAnswers}
+                    errors={errors}
+                  />
+                )}
+
+                {currentStep === 5 && (
+                  <StepFive
+                    answers={answers}
+                    updateAnswers={updateAnswers}
+                    errors={errors}
+                  />
+                )}
+
+                {currentStep === 6 && (
+                  <StepSix
+                    answers={answers}
+                    onEditStep={goToStep}
+                  />
+                )}
+              </div>
+
+              <div className="mt-12 flex items-center justify-between border-t border-white/10 pt-6">
+                <button
+                  type="button"
+                  onClick={handlePrevious}
+                  disabled={currentStep === 1}
+                  className="rounded-md border border-white/15 px-5 py-3 text-sm text-white/70 transition hover:border-white/40 hover:text-white disabled:cursor-not-allowed disabled:opacity-20"
+                >
+                  Previous
+                </button>
+
+                {currentStep < 6 ? (
+                  <button
+                    type="button"
+                    onClick={handleNext}
+                    className="rounded-md bg-gold px-7 py-3 text-sm font-medium text-background transition hover:bg-gold/80"
+                  >
+                    Continue
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={handleSubmit}
+                    className="rounded-md bg-gold px-7 py-3 text-sm font-medium text-background transition hover:bg-gold/80"
+                  >
+                    Finish      
+                  </button>
+                )}
+              </div>
+            </>
+          )}
         </section>
       </div>
     </main>
