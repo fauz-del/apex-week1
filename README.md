@@ -1,10 +1,17 @@
-# Apex Week 1
+# Apex Week 1 – Website Brief Form
 
 ## Project Overview
 
-This project is part of my Week 1 assignment at Apex Code Studio. The goal is to build an improved project details form using Next.js, with features such as multiple steps, shared state, validation and a project summary.
+This project is my Week 1 assignment at **Apex Code Studio**. The goal was to build a clean, multi-step **Website Brief** form using Next.js, TypeScript, and Tailwind CSS—moving step by step from initial UI layout into shared state, validation, persistence, and a shareable project summary.
 
-I'm approaching it step by step, starting with the design and gradually moving into the functionality.
+## Key Features
+
+- **Six-Step Guided Flow:** Dedicated steps for Business Details, Website Requirements, Target Audience, Content Readiness, Timeline & Budget, and a Final Review summary.
+- **Shared State & Validation:** Centralized `answers` state with per-step validation and inline error alerts so required fields aren't skipped.
+- **Auto-Save Drafts (`localStorage`):** Automatically saves user progress so answers and the active step persist across page refreshes or closed tabs.
+- **Interactive Final Summary:** Displays a structured overview of all entered answers with quick-jump **Edit** buttons for each section.
+- **One-Click Sharing:** Generates a formatted project brief with a **Copy Brief** button alongside direct **WhatsApp** and **Email** links.
+- **Theme Tokens & Accessibility:** Uses custom Tailwind v4 `@theme` color variables, responsive mobile/desktop navigation, `:focus-visible` keyboard outlines, and screen-reader announcements.
 
 ## Design Preview
 
@@ -16,46 +23,38 @@ I'm approaching it step by step, starting with the design and gradually moving i
 
 ## Tech Stack
 
-- Next.js
-- React
-- Tailwind CSS
-- JavaScript
+- **Next.js** (App Router)
+- **React**
+- **TypeScript**
+- **Tailwind CSS v4**
 
-## Development Progress
+## Getting Started
 
-### Friday, November 27 – Project Setup
+```bash
+npm install
+npm run dev
+```
 
-**Time spent: 1 hour 30 minutes**
+Open [http://localhost:3000](http://localhost:3000) in your browser to view the form.
 
-I started by setting up the project folder and creating the Next.js application.
+## Development Progress & Time Log
 
-I also spent some time getting familiar with Node.js, watching a few tutorials and experimenting with simple forms and small changes. It's been a while since I worked with Tailwind CSS, so I also started refreshing my knowledge of it.
+> *Note: A few sessions had unrecorded time when I forgot to start or pause my timer, so the log below only includes accurately recorded sessions.*
 
-### Saturday, November 28 – UI Exploration and Design
+- **Friday, Nov 27 – Project Setup (`1h 30m`):** Initialized the Next.js project, explored Node.js basics, and refreshed Tailwind CSS knowledge.
+- **Saturday, Nov 28 – UI Exploration & Design (`2h 19m 58s`):** Tested sidebar layouts, visual hierarchy, and styling; pushed initial UI to GitHub and created the `brief-logic` branch.
+- **Tuesday, Dec 1 – Step Components (`~40m`):** Refined the layout and created the six individual step component files.
+- **Wednesday, Dec 2 – Form Structure (`1h+` approx.):** Continued building out inputs and options across the six steps.
+- **Thursday, Dec 3 – Logic, Persistence & Polish (`55m 21s`):** Wired up shared state, TypeScript props, field validation, `localStorage` auto-save, summary actions (Copy, WhatsApp, Email), accessibility attributes, and global theme tokens.
 
-**Time spent: 2 hours 19 minutes 58 seconds**
-
-I mainly focused on the design of the form. I tried different layouts, experimented with horizontal and vertical sidebar arrangements, and worked on the text placement, content and overall visual hierarchy.
-
-After trying out a few ideas, I settled on an initial design direction and pushed the updated version to GitHub.
-
-I also created a separate `brief-logic` branch, which I'll use when working on the form functionality.
+**Accurately Recorded Total:** `6h 25m 19s+`
 
 ## Challenges & Learning
 
-One of my main challenges so far has been getting comfortable with Next.js and Node.js, especially since I'm still getting familiar with how some of the concepts work.
-
-I'm also refreshing my Tailwind CSS knowledge and trying to understand the best ways to structure and style the components.
+- **Typed State & Props Across Components:** Passing the `answers` object and `updateAnswers` handler with strict TypeScript types down into child step components took careful debugging, which solidified my understanding of React data flow and TypeScript interfaces.
+- **Next.js & Tailwind CSS v4:** Getting back into Tailwind CSS—especially using `@theme inline` custom color tokens—and structuring client components cleanly in Next.js.
+- **Time Tracking:** Building consistent habits around starting and pausing my work timer while debugging.
 
 ## AI Assistance
 
-I've been using AI mainly as a learning and development assistant. Rather than asking it to generate the entire project, I've used it to get starter templates, understand Tailwind CSS utilities, explore different ways to implement designs and troubleshoot issues.
-
-I've also used it to explain things I didn't understand so I could work through them myself.
-
-## What's Next?
-
-- Start implementing the form logic.
-- Work on shared state across the different steps.
-- Implement form validation.
-- Continue improving the design and responsiveness.
+I used AI as a learning and troubleshooting companion—to understand TypeScript errors, explore Tailwind utility patterns, and review component structure—while implementing and testing the project myself.
