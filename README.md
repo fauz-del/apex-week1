@@ -16,10 +16,10 @@ This project is my Week 1 assignment at **Apex Code Studio**. The goal was to bu
 ## Design Preview
 
 ### Desktop View
-![Desktop Preview](./screenshots/desktop.png)
+![Desktop Preview](./screenshots/screenshot_desktop.png)
 
 ### Mobile View
-![Mobile Preview](./screenshots/mobile.png)
+![Mobile Preview](./screenshots/screenshot_mobile.png)
 
 ## Tech Stack
 
