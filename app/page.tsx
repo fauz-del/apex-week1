@@ -76,16 +76,27 @@ export default function HomePage() {
   const [errors, setErrors] =
     useState<Record<string, string>>({});
     const [isSubmitted, setIsSubmitted] = useState(false);
-  const [hasLoaded, setHasLoaded] = useState(false); // 1. Add this
+  const [hasLoaded, setHasLoaded] = useState(false); 
+  const [draftError, setDraftError] = useState('');
 
   useEffect(() => {
-    const saved = localStorage.getItem('apex_brief_draft');
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      setAnswers(parsed.answers || initialAnswers);
-      setCurrentStep(parsed.currentStep || 1);
+    try {
+      const saved = localStorage.getItem('apex_brief_draft');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (!parsed || typeof parsed !== 'object') {
+          throw new Error('Damaged draft');
+        }
+        setAnswers({ ...initialAnswers, ...parsed.answers });
+        setCurrentStep(parsed.currentStep || 1);
+      }
+    } catch {
+      localStorage.removeItem('apex_brief_draft');
+      setDraftError(
+        'Your previously saved draft could not be read, so we started a fresh form.'
+      );
     }
-    setHasLoaded(true); 
+    setHasLoaded(true);
   }, []);
 
   useEffect(() => {
@@ -289,7 +300,25 @@ export default function HomePage() {
           </div>
         </aside>
 
+        
         <section className="flex-1 px-5 py-10 sm:px-10 lg:px-16 lg:py-16">
+        
+         {draftError && (
+            <div
+              role="alert"
+              className="mb-6 flex items-center justify-between gap-4 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-xs text-red-300"
+            >
+              <span>{draftError}</span>
+              <button
+                type="button"
+                onClick={() => setDraftError('')}
+                className="font-mono uppercase tracking-wider text-red-200 hover:text-white"
+              >
+                Dismiss
+              </button>
+            </div>
+          )}
+          
           {isSubmitted ? (
             <div className=" mx-auto flex min-h-[60vh] max-w-xl flex-col justify-center">
               <div className="apex-glow mb-6 flex h-14 w-14 items-center justify-center rounded-full border border-gold text-2xl text-gold">
