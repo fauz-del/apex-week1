@@ -1,13 +1,12 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import StepOne from './components/steps/StepOne';
 import StepTwo from './components/steps/StepTwo';
 import StepThree from './components/steps/StepThree';
 import StepFour from './components/steps/StepFour';
 import StepFive from './components/steps/StepFive';
 import StepSix from './components/steps/StepSix';
-
 
 export interface BriefAnswers {
   businessName: string;
@@ -73,6 +72,8 @@ export default function HomePage() {
   const [currentStep, setCurrentStep] = useState(1);
   const [answers, setAnswers] =
     useState<BriefAnswers>(initialAnswers);
+  const stepHeadingRef = useRef<HTMLHeadingElement>(null);
+
   const [errors, setErrors] =
     useState<Record<string, string>>({});
     const [isSubmitted, setIsSubmitted] = useState(false);
@@ -302,7 +303,6 @@ export default function HomePage() {
 
         
         <section className="flex-1 px-5 py-10 sm:px-10 lg:px-16 lg:py-16">
-        
          {draftError && (
             <div
               role="alert"
@@ -318,7 +318,7 @@ export default function HomePage() {
               </button>
             </div>
           )}
-          
+
           {isSubmitted ? (
             <div className=" mx-auto flex min-h-[60vh] max-w-xl flex-col justify-center">
               <div className="apex-glow mb-6 flex h-14 w-14 items-center justify-center rounded-full border border-gold text-2xl text-gold">
@@ -352,7 +352,11 @@ export default function HomePage() {
                 <p className="mb-3 text-xs uppercase tracking-[0.25em] text-gold">
                   Project enquiry / 0{currentStep}
                 </p>
-                <h2 className="mb-3 text-3xl font-semibold sm:text-4xl">
+                <h2
+                  ref={stepHeadingRef}
+                  tabIndex={-1}
+                  className="mb-3 text-3xl font-semibold outline-none sm:text-4xl"
+                >
                   {currentStep === 6
                     ? 'Review your project brief.'
                     : 'Let’s talk about your project.'}
