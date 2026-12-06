@@ -1,4 +1,4 @@
-# Apex Week 1 – Website Brief Form
+# Apex Week 1 Website Brief Form
 
 ## Project Overview
 
@@ -41,20 +41,20 @@ Open [http://localhost:3000](http://localhost:3000) in your browser to view the 
 
 > *Note: A few sessions had unrecorded time when I forgot to start or pause my timer, so the log below only includes accurately recorded sessions.*
 
-- **Friday, Nov 27 – Project Setup (`1h 30m`):** Initialized the Next.js project, explored Node.js basics, and refreshed Tailwind CSS knowledge.
-- **Saturday, Nov 28 – UI Exploration & Design (`2h 19m 58s`):** Tested sidebar layouts, visual hierarchy, and styling; pushed initial UI to GitHub and created the `brief-logic` branch.
-- **Tuesday, Dec 1 – Step Components (`~40m`):** Refined the layout and created the six individual step component files.
-- **Wednesday, Dec 2 – Form Structure (`1h+` approx.):** Continued building out inputs and options across the six steps.
-- **Thursday, Dec 3 – Logic, Persistence & Polish (`55m 21s`):** Wired up shared state, TypeScript props, field validation, `localStorage` auto-save, summary actions (Copy, WhatsApp, Email), accessibility attributes, and global theme tokens.
+- **Friday, Nov 27: Project Setup (`1h 30m`):** Initialized the Next.js project, explored Node.js basics, and refreshed Tailwind CSS knowledge.
+- **Saturday, Nov 28: UI Exploration & Design (`2h 19m 58s`):** Tested sidebar layouts, visual hierarchy, and styling; pushed initial UI to GitHub and created the `brief-logic` branch.
+- **Tuesday, Dec 1: Step Components (`~40m`):** Refined the layout and created the six individual step component files.
+- **Wednesday, Dec 2: Form Structure (`1h+` approx.):** Continued building out inputs and options across the six steps.
+- **Thursday, Dec 3: Logic, Persistence & Polish (`55m 21s`):** Wired up shared state, TypeScript props, field validation, `localStorage` auto-save, summary actions (Copy, WhatsApp, Email), accessibility attributes, and global theme tokens.
 
 **Accurately Recorded Total:** `6h 25m 19s+`
 
 ## Challenges & Learning
 
 - **Typed State & Props Across Components:** Passing the `answers` object and `updateAnswers` handler with strict TypeScript types down into child step components took careful debugging, which solidified my understanding of React data flow and TypeScript interfaces.
-- **Next.js & Tailwind CSS v4:** Getting back into Tailwind CSS—especially using `@theme inline` custom color tokens—and structuring client components cleanly in Next.js.
+- **Next.js & Tailwind CSS v4:** Getting back into Tailwind CSS especially using `@theme inline` custom color tokens—and structuring client components cleanly in Next.js.
 - **Time Tracking:** Building consistent habits around starting and pausing my work timer while debugging.
 
 ## AI Assistance
 
-I used AI as a learning and troubleshooting companion—to understand TypeScript errors, explore Tailwind utility patterns, and review component structure—while implementing and testing the project myself.
+I used AI as a learning and troubleshooting companion to understand TypeScript errors, explore Tailwind utility patterns, and review component structure while implementing and testing the project myself.
