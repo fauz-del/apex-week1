@@ -187,6 +187,19 @@ export default function HomePage() {
     return Object.keys(newErrors).length === 0;
   };
 
+    const focusStepHeading = () => {
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+    });
+    requestAnimationFrame(() => {
+      stepHeadingRef.current?.focus({ preventScroll: true });
+    });
+  };
+
   const handleNext = () => {
     if (!validateStep(currentStep)) {
       return;
@@ -194,7 +207,7 @@ export default function HomePage() {
 
     if (currentStep < 6) {
       setCurrentStep((previousStep) => previousStep + 1);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      focusStepHeading();
     }
   };
 
@@ -202,7 +215,7 @@ export default function HomePage() {
     if (currentStep > 1) {
       setCurrentStep((previousStep) => previousStep - 1);
       setErrors({});
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      focusStepHeading();
     }
   };
 
@@ -210,15 +223,22 @@ export default function HomePage() {
     if (step >= 1 && step <= 5) {
       setCurrentStep(step);
       setErrors({});
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      focusStepHeading();
     }
   };
 
   const handleSubmit = () => {
     console.log('Completed project brief:', answers);
     setIsSubmitted(true);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+    });
   };
+
 
   const progress = (currentStep / 6) * 100;
 
@@ -370,7 +390,7 @@ export default function HomePage() {
 
               <div
                 key={currentStep}
-                className="min-h-[350px]"
+                className="apex-step-enter min-h-[350px]"
                 aria-live="polite"
               >
                 {currentStep === 1 && (
