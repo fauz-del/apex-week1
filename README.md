@@ -2,33 +2,40 @@
 
 ## Project Overview
 
-This project is my Week 1 assignment at **Apex Code Studio**. The goal was to build a clean, multi-step **Website Brief** form using Next.js, TypeScript, and Tailwind CSS—moving step by step from initial UI layout into shared state, validation, persistence, and a shareable project summary.
+This project was my Week 1 assignment at **Apex Code Studio**. I built a six step website brief form using Next.js, TypeScript and Tailwind CSS.
+
+The form guides users through questions about their business and website requirements. I started with the page layout, then worked on the form structure, shared state, validation, saving progress and generating a project summary.
 
 ## Key Features
 
-- **Six-Step Guided Flow:** Dedicated steps for Business Details, Website Requirements, Target Audience, Content Readiness, Timeline & Budget, and a Final Review summary.
-- **Shared State & Validation:** Centralized `answers` state with per-step validation and inline error alerts so required fields aren't skipped.
-- **Auto-Save Drafts (`localStorage`):** Automatically saves user progress so answers and the active step persist across page refreshes or closed tabs.
-- **Interactive Final Summary:** Displays a structured overview of all entered answers with quick-jump **Edit** buttons for each section.
-- **One-Click Sharing:** Generates a formatted project brief with a **Copy Brief** button alongside direct **WhatsApp** and **Email** links.
-- **Theme Tokens & Accessibility:** Uses custom Tailwind v4 `@theme` color variables, responsive mobile/desktop navigation, `:focus-visible` keyboard outlines, and screen-reader announcements.
+- **Six Step Form:** Guides users through Business Details, Website Requirements, Target Audience, Content Readiness, Timeline and Budget, and Final Review.
+- **Shared State and Validation:** Keeps the answers in one shared state and checks required fields before users move to the next step. Errors appear beside the relevant fields.
+- **Saved Drafts:** Uses `localStorage` to save answers and the current step. Users can return to their progress after refreshing or reopening the page.
+- **Final Summary:** Shows the information entered across all six steps. Users can return to a section using its Edit button.
+- **Sharing Options:** Formats the answers into a project brief that users can copy, send through WhatsApp or open in an email.
+- **Responsive Layout and Accessibility:** Includes layouts for desktop and mobile screens, visible keyboard focus styles, step information and screen reader announcements.
+- **Theme Tokens:** Uses Tailwind CSS v4 custom colour variables to keep the interface styling consistent.
 
 ## Design Preview
 
 ### Desktop View
+
 ![Desktop Preview](./screenshots/screenshot_desktop.png)
 
 ### Mobile View
+
 ![Mobile Preview](./screenshots/screenshot_mobile.png)
 
 ## Tech Stack
 
-- **Next.js** (App Router)
+- **Next.js:** App Router
 - **React**
 - **TypeScript**
 - **Tailwind CSS v4**
 
 ## Getting Started
+
+Clone the repository and install the dependencies:
 
 ```bash
 npm install
@@ -37,9 +44,9 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) in your browser to view the form.
 
-## Development Progress & Time Log
+## Development Progress and Time Log
 
-> *Note: A few sessions had unrecorded time when I forgot to start or pause my timer, so the log below only includes accurately recorded sessions.*
+*Note: Some sessions were not fully recorded because I forgot to start or pause my timer. I have marked those sessions as estimates instead of presenting them as exact times.*
 
 - **Friday, Nov 27: Project Setup (`1h 30m`):** Initialized the Next.js project, explored Node.js basics, and refreshed Tailwind CSS knowledge.
 - **Saturday, Nov 28: UI Exploration & Design (`2h 19m 58s`):** Tested sidebar layouts, visual hierarchy, and styling; pushed initial UI to GitHub and created the `brief-logic` branch.
@@ -47,9 +54,9 @@ Open [http://localhost:3000](http://localhost:3000) in your browser to view the 
 - **Wednesday, Dec 2: Form Structure (`1h+` approx.):** Continued building out inputs and options across the six steps.
 - **Thursday, Dec 3: Logic, Persistence & Polish (`55m 21s`):** Wired up shared state, TypeScript props, field validation, `localStorage` auto-save, summary actions (Copy, WhatsApp, Email), accessibility attributes, and global theme tokens.
 
-**Accurately Recorded Total:** `6h 25m 19s+`
+**Recorded session time:** `4h 45m 19s`
 
-## Challenges & Learning
+**Estimated session time:** `Approximately 1h 40m or more`
 
 - **Typed State & Props Across Components:** Passing the `answers` object and `updateAnswers` handler with strict TypeScript types down into child step components took careful debugging, which solidified my understanding of React data flow and TypeScript interfaces.
 - **Next.js & Tailwind CSS v4:** Getting back into Tailwind CSS especially using `@theme inline` custom color tokens—and structuring client components cleanly in Next.js.
