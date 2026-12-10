@@ -1,13 +1,12 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import StepOne from './components/steps/StepOne';
 import StepTwo from './components/steps/StepTwo';
 import StepThree from './components/steps/StepThree';
 import StepFour from './components/steps/StepFour';
 import StepFive from './components/steps/StepFive';
 import StepSix from './components/steps/StepSix';
-
 
 export interface BriefAnswers {
   businessName: string;
@@ -73,19 +72,32 @@ export default function HomePage() {
   const [currentStep, setCurrentStep] = useState(1);
   const [answers, setAnswers] =
     useState<BriefAnswers>(initialAnswers);
+  const stepHeadingRef = useRef<HTMLHeadingElement>(null);
+
   const [errors, setErrors] =
     useState<Record<string, string>>({});
     const [isSubmitted, setIsSubmitted] = useState(false);
-  const [hasLoaded, setHasLoaded] = useState(false); // 1. Add this
+  const [hasLoaded, setHasLoaded] = useState(false); 
+  const [draftError, setDraftError] = useState('');
 
   useEffect(() => {
-    const saved = localStorage.getItem('apex_brief_draft');
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      setAnswers(parsed.answers || initialAnswers);
-      setCurrentStep(parsed.currentStep || 1);
+    try {
+      const saved = localStorage.getItem('apex_brief_draft');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (!parsed || typeof parsed !== 'object') {
+          throw new Error('Damaged draft');
+        }
+        setAnswers({ ...initialAnswers, ...parsed.answers });
+        setCurrentStep(parsed.currentStep || 1);
+      }
+    } catch {
+      localStorage.removeItem('apex_brief_draft');
+      setDraftError(
+        'Your previously saved draft could not be read, so we started a fresh form.'
+      );
     }
-    setHasLoaded(true); 
+    setHasLoaded(true);
   }, []);
 
   useEffect(() => {
@@ -175,6 +187,19 @@ export default function HomePage() {
     return Object.keys(newErrors).length === 0;
   };
 
+    const focusStepHeading = () => {
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+    });
+    requestAnimationFrame(() => {
+      stepHeadingRef.current?.focus({ preventScroll: true });
+    });
+  };
+
   const handleNext = () => {
     if (!validateStep(currentStep)) {
       return;
@@ -182,7 +207,7 @@ export default function HomePage() {
 
     if (currentStep < 6) {
       setCurrentStep((previousStep) => previousStep + 1);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      focusStepHeading();
     }
   };
 
@@ -190,7 +215,7 @@ export default function HomePage() {
     if (currentStep > 1) {
       setCurrentStep((previousStep) => previousStep - 1);
       setErrors({});
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      focusStepHeading();
     }
   };
 
@@ -198,15 +223,22 @@ export default function HomePage() {
     if (step >= 1 && step <= 5) {
       setCurrentStep(step);
       setErrors({});
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      focusStepHeading();
     }
   };
 
   const handleSubmit = () => {
     console.log('Completed project brief:', answers);
     setIsSubmitted(true);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+    });
   };
+
 
   const progress = (currentStep / 6) * 100;
 
@@ -289,7 +321,24 @@ export default function HomePage() {
           </div>
         </aside>
 
+        
         <section className="flex-1 px-5 py-10 sm:px-10 lg:px-16 lg:py-16">
+         {draftError && (
+            <div
+              role="alert"
+              className="mb-6 flex items-center justify-between gap-4 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-xs text-red-300"
+            >
+              <span>{draftError}</span>
+              <button
+                type="button"
+                onClick={() => setDraftError('')}
+                className="font-mono uppercase tracking-wider text-red-200 hover:text-white"
+              >
+                Dismiss
+              </button>
+            </div>
+          )}
+
           {isSubmitted ? (
             <div className=" mx-auto flex min-h-[60vh] max-w-xl flex-col justify-center">
               <div className="apex-glow mb-6 flex h-14 w-14 items-center justify-center rounded-full border border-gold text-2xl text-gold">
@@ -323,7 +372,11 @@ export default function HomePage() {
                 <p className="mb-3 text-xs uppercase tracking-[0.25em] text-gold">
                   Project enquiry / 0{currentStep}
                 </p>
-                <h2 className="mb-3 text-3xl font-semibold sm:text-4xl">
+                <h2
+                  ref={stepHeadingRef}
+                  tabIndex={-1}
+                  className="mb-3 text-3xl font-semibold outline-none sm:text-4xl"
+                >
                   {currentStep === 6
                     ? 'Review your project brief.'
                     : 'Let’s talk about your project.'}
@@ -337,7 +390,7 @@ export default function HomePage() {
 
               <div
                 key={currentStep}
-                className="min-h-[350px]"
+                className="apex-step-enter min-h-[350px]"
                 aria-live="polite"
               >
                 {currentStep === 1 && (

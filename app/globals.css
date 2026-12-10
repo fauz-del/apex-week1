@@ -29,8 +29,8 @@
   }
 
   .apex-input {
-  @apply w-full rounded-xl bg-[#111115] border-2 border-neutral-800/50 px-4 py-3.5 text-sm text-white placeholder:text-neutral-500 transition-all duration-200 hover:border-neutral-500 hover:bg-[#15151a];
-}
+    @apply w-full rounded-xl bg-[#111115] border-2 border-neutral-800/50 px-4 py-3.5 text-sm text-white placeholder:text-neutral-500 transition-all duration-200 hover:border-neutral-500 hover:bg-[#15151a];
+  }
 
   .apex-btn-primary {
     @apply px-6 py-2.5 rounded-lg bg-[#C8A96E] text-[#08080a] text-sm font-medium hover:opacity-90 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed;
@@ -41,11 +41,31 @@
   }
 
   .apex-glow {
-  background-image: radial-gradient(
-    circle at top left,
-    rgba(200, 169, 110, 0.07),
-    transparent 60%
-  );
+    background-image: radial-gradient(
+      circle at top left,
+      rgba(200, 169, 110, 0.07),
+      transparent 60%
+    );
+  }
 }
 
+@keyframes stepEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.apex-step-enter {
+  animation: stepEnter 0.22s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-step-enter {
+    animation: none;
+  }
 }

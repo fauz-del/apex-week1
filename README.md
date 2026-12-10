@@ -48,28 +48,20 @@ Open [http://localhost:3000](http://localhost:3000) in your browser to view the 
 
 *Note: Some sessions were not fully recorded because I forgot to start or pause my timer. I have marked those sessions as estimates instead of presenting them as exact times.*
 
-- **Friday, November 27: Project Setup (1h 30m):** Created the Next.js project, practised Node.js basics and refreshed my knowledge of Tailwind CSS.
-- **Saturday, November 28: UI Exploration and Design (2h 19m 58s):** Explored different sidebar layouts, text placement and visual hierarchy before settling on the interface design. Pushed the initial UI to GitHub and created the `brief-logic` branch.
-- **Tuesday, December 1: Step Components (approximately 40m):** Made small layout changes and created the six individual step component files.
-- **Wednesday, December 2: Form Structure (1h+ approximately):** Continued building the form inputs and answer options across the six steps.
-- **Thursday, December 3: Form Logic and Polish (55m 21s):** Worked on shared state, TypeScript props, field validation, saving drafts with `localStorage`, summary actions, accessibility attributes and global theme tokens.
+- **Friday, Nov 27: Project Setup (`1h 30m`):** Initialized the Next.js project, explored Node.js basics, and refreshed Tailwind CSS knowledge.
+- **Saturday, Nov 28: UI Exploration & Design (`2h 19m 58s`):** Tested sidebar layouts, visual hierarchy, and styling; pushed initial UI to GitHub and created the `brief-logic` branch.
+- **Tuesday, Dec 1: Step Components (`~40m`):** Refined the layout and created the six individual step component files.
+- **Wednesday, Dec 2: Form Structure (`1h+` approx.):** Continued building out inputs and options across the six steps.
+- **Thursday, Dec 3: Logic, Persistence & Polish (`55m 21s`):** Wired up shared state, TypeScript props, field validation, `localStorage` auto-save, summary actions (Copy, WhatsApp, Email), accessibility attributes, and global theme tokens.
 
 **Recorded session time:** `4h 45m 19s`
 
 **Estimated session time:** `Approximately 1h 40m or more`
 
-**Combined working time:** `Approximately 6h 25m 19s or more`
-
-## Challenges and Learning
-
-- **Sharing Data Between Components:** Passing the `answers` object and `updateAnswers` function into the individual step components helped me understand how React manages shared state and how TypeScript checks the data passed between components.
-- **Next.js and Tailwind CSS:** I had to become familiar with structuring client components in Next.js and using Tailwind CSS v4 theme variables to manage the project's colours.
-- **Saving User Progress:** Adding `localStorage` helped me understand how a form can retain information after a page refresh instead of making users start again.
-- **Accessibility:** Working on keyboard focus, step information and screen reader announcements made me consider how people interact with the form beyond using a mouse.
-- **Time Tracking:** I learned that I need to start and pause my timer consistently so my work records are more reliable.
+- **Typed State & Props Across Components:** Passing the `answers` object and `updateAnswers` handler with strict TypeScript types down into child step components took careful debugging, which solidified my understanding of React data flow and TypeScript interfaces.
+- **Next.js & Tailwind CSS v4:** Getting back into Tailwind CSS especially using `@theme inline` custom color tokens—and structuring client components cleanly in Next.js.
+- **Time Tracking:** Building consistent habits around starting and pausing my work timer while debugging.
 
 ## AI Assistance
 
-I used AI to help me understand errors, explore possible solutions and get explanations of unfamiliar TypeScript and Tailwind CSS concepts.
-
-When I needed a starting point, I used AI suggestions as a reference, then worked through the code, made changes and tested the implementation myself. My aim was to understand what I was building rather than simply copy code without knowing how it worked.
+I used AI as a learning and troubleshooting companion to understand TypeScript errors, explore Tailwind utility patterns, and review component structure while implementing and testing the project myself.
